@@ -1,0 +1,12 @@
+2026-04-20 07:28:42 - MONITOR - INFO - ============================================================
+2026-04-20 07:28:42 - MONITOR - INFO - 🔍 MONITOR DE SERVICIOS INICIADO
+2026-04-20 07:28:42 - MONITOR - INFO -    PID Monitor: 7368
+2026-04-20 07:28:42 - MONITOR - INFO -    Intervalo de verificación: 3s
+2026-04-20 07:28:42 - MONITOR - INFO -    Límite de reintentos: 10
+2026-04-20 07:28:42 - MONITOR - INFO -    Ventana de reintentos: 60s
+2026-04-20 07:28:42 - MONITOR - INFO - ============================================================
+2026-04-20 07:28:42 - MONITOR - DEBUG - ✓ Manejadores de señales del monitor registrados
+2026-04-20 07:28:42 - MONITOR - INFO - 🚀 Iniciando servicio principal...
+2026-04-20 07:28:42 - MONITOR - INFO - ✓ Servicio iniciado exitosamente - PID: 22392
+2026-04-20 07:28:54 - MONITOR - INFO - 📍 Señal SIGINT recibida en monitor. Finalizando...
+2026-04-20 07:28:54 - MONITOR - INFO - 🔪 Terminando proceso hijo (PID: 22392)...

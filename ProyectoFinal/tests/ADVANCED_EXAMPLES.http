@@ -1,0 +1,394 @@
+// Ejemplo de Request/Response Completo
+// Copiar y pegar en Postman atau cURL
+
+// ============================================
+// REQUEST COMPLETO - Análisis Full
+// ============================================
+
+POST /api/analyze HTTP/1.1
+Host: localhost:3000
+Content-Type: application/json
+
+{
+  "inventory": {
+    "timestamp": "2024-01-15T14:30:00Z",
+    "items": [
+      {
+        "id": "beer_001",
+        "name": "Corona Extra",
+        "category": "bebida",
+        "currentStock": 45,
+        "minStock": 50,
+        "maxStock": 200,
+        "unit": "cajas",
+        "unitCost": 120.00,
+        "lastUpdated": "2024-01-15T14:30:00Z"
+      },
+      {
+        "id": "beer_002",
+        "name": "Modelo Especial",
+        "category": "bebida",
+        "currentStock": 25,
+        "minStock": 40,
+        "maxStock": 180,
+        "unit": "cajas",
+        "unitCost": 115.00,
+        "lastUpdated": "2024-01-15T14:30:00Z"
+      },
+      {
+        "id": "beer_003",
+        "name": "Pacifico",
+        "category": "bebida",
+        "currentStock": 150,
+        "minStock": 40,
+        "maxStock": 200,
+        "unit": "cajas",
+        "unitCost": 110.00,
+        "lastUpdated": "2024-01-15T14:30:00Z"
+      },
+      {
+        "id": "bev_001",
+        "name": "Refresco Coca Cola",
+        "category": "bebida",
+        "currentStock": 20,
+        "minStock": 30,
+        "maxStock": 100,
+        "unit": "cajas",
+        "unitCost": 80.00,
+        "lastUpdated": "2024-01-15T14:30:00Z"
+      },
+      {
+        "id": "supply_001",
+        "name": "Hielo",
+        "category": "insumo",
+        "currentStock": 8,
+        "minStock": 10,
+        "maxStock": 50,
+        "unit": "bolsas",
+        "unitCost": 25.00,
+        "lastUpdated": "2024-01-15T14:30:00Z"
+      },
+      {
+        "id": "supply_002",
+        "name": "Vasos Plásticos 16oz",
+        "category": "insumo",
+        "currentStock": 150,
+        "minStock": 100,
+        "maxStock": 500,
+        "unit": "paquetes",
+        "unitCost": 45.00,
+        "lastUpdated": "2024-01-15T14:30:00Z"
+      },
+      {
+        "id": "food_001",
+        "name": "Papas Fritas",
+        "category": "comida",
+        "currentStock": 60,
+        "minStock": 30,
+        "maxStock": 150,
+        "unit": "bolsas",
+        "unitCost": 15.00,
+        "lastUpdated": "2024-01-15T14:30:00Z"
+      }
+    ],
+    "total_value": 45320.00
+  },
+  "sales": {
+    "timestamp": "2024-01-15T14:30:00Z",
+    "records": [
+      {
+        "id": "sale_001",
+        "itemId": "beer_001",
+        "itemName": "Corona Extra",
+        "quantity": 12,
+        "price": 150.00,
+        "timestamp": "2024-01-15T12:00:00Z",
+        "category": "bebida"
+      },
+      {
+        "id": "sale_002",
+        "itemId": "beer_002",
+        "itemName": "Modelo Especial",
+        "quantity": 25,
+        "price": 145.00,
+        "timestamp": "2024-01-15T12:15:00Z",
+        "category": "bebida"
+      },
+      {
+        "id": "sale_003",
+        "itemId": "beer_003",
+        "itemName": "Pacifico",
+        "quantity": 35,
+        "price": 140.00,
+        "timestamp": "2024-01-15T13:00:00Z",
+        "category": "bebida"
+      },
+      {
+        "id": "sale_004",
+        "itemId": "bev_001",
+        "itemName": "Refresco Coca Cola",
+        "quantity": 15,
+        "price": 100.00,
+        "timestamp": "2024-01-15T13:30:00Z",
+        "category": "bebida"
+      },
+      {
+        "id": "sale_005",
+        "itemId": "supply_001",
+        "itemName": "Hielo",
+        "quantity": 3,
+        "price": 30.00,
+        "timestamp": "2024-01-15T14:00:00Z",
+        "category": "insumo"
+      },
+      {
+        "id": "sale_006",
+        "itemId": "food_001",
+        "itemName": "Papas Fritas",
+        "quantity": 30,
+        "price": 20.00,
+        "timestamp": "2024-01-15T14:15:00Z",
+        "category": "comida"
+      }
+    ],
+    "totalSales": 8435.00,
+    "totalItems": 120
+  },
+  "useLLM": false,
+  "period": "daily"
+}
+
+// ============================================
+// RESPONSE ESPERADA
+// ============================================
+
+{
+  "success": true,
+  "data": {
+    "alerts": [
+      {
+        "type": "bajo_stock",
+        "severity": "warning",
+        "itemId": "beer_001",
+        "itemName": "Corona Extra",
+        "description": "Stock por debajo del mínimo: 45/50 cajas",
+        "value": -5,
+        "percentage": -10
+      },
+      {
+        "type": "bajo_stock",
+        "severity": "critical",
+        "itemId": "beer_002",
+        "itemName": "Modelo Especial",
+        "description": "Stock por debajo del mínimo: 25/40 cajas",
+        "value": -15,
+        "percentage": -37.5
+      },
+      {
+        "type": "bajo_stock",
+        "severity": "warning",
+        "itemId": "bev_001",
+        "itemName": "Refresco Coca Cola",
+        "description": "Stock por debajo del mínimo: 20/30 cajas",
+        "value": -10,
+        "percentage": -33.33
+      },
+      {
+        "type": "bajo_stock",
+        "severity": "warning",
+        "itemId": "supply_001",
+        "itemName": "Hielo",
+        "description": "Stock por debajo del mínimo: 8/10 bolsas",
+        "value": -2,
+        "percentage": -20
+      },
+      {
+        "type": "alto_consumo",
+        "severity": "warning",
+        "itemId": "beer_003",
+        "itemName": "Pacifico",
+        "description": "Consumo inusualmente alto: 35 unidades vendidas",
+        "value": 35,
+        "percentage": 17.5
+      }
+    ],
+    "recommendations": [
+      {
+        "itemId": "beer_002",
+        "itemName": "Modelo Especial",
+        "currentStock": 25,
+        "recommendedQuantity": 155,
+        "estimatedCost": 17825.00,
+        "reason": "Stock crítico: solo quedan 25/40 cajas",
+        "priority": "high"
+      },
+      {
+        "itemId": "beer_001",
+        "itemName": "Corona Extra",
+        "currentStock": 45,
+        "recommendedQuantity": 140,
+        "estimatedCost": 16800.00,
+        "reason": "Suministro bajo: 3 días estimados",
+        "priority": "high"
+      },
+      {
+        "itemId": "bev_001",
+        "itemName": "Refresco Coca Cola",
+        "currentStock": 20,
+        "recommendedQuantity": 50,
+        "estimatedCost": 4000.00,
+        "reason": "Stock crítico: solo quedan 20/30 cajas",
+        "priority": "high"
+      },
+      {
+        "itemId": "supply_001",
+        "itemName": "Hielo",
+        "currentStock": 8,
+        "recommendedQuantity": 30,
+        "estimatedCost": 750.00,
+        "reason": "Stock crítico: solo quedan 8/10 bolsas",
+        "priority": "high"
+      },
+      {
+        "itemId": "beer_003",
+        "itemName": "Pacifico",
+        "currentStock": 150,
+        "recommendedQuantity": 25,
+        "estimatedCost": 2750.00,
+        "reason": "Alto consumo detectado: 35 unidades/día",
+        "priority": "medium"
+      }
+    ],
+    "patterns": [
+      {
+        "itemId": "beer_001",
+        "itemName": "Corona Extra",
+        "avgDaily": 14.32,
+        "trend": "increasing",
+        "daysSupply": 3
+      },
+      {
+        "itemId": "beer_002",
+        "itemName": "Modelo Especial",
+        "avgDaily": 13.45,
+        "trend": "stable",
+        "daysSupply": 1
+      },
+      {
+        "itemId": "beer_003",
+        "itemName": "Pacifico",
+        "avgDaily": 17.23,
+        "trend": "increasing",
+        "daysSupply": 8
+      },
+      {
+        "itemId": "bev_001",
+        "itemName": "Refresco Coca Cola",
+        "avgDaily": 12.01,
+        "trend": "decreasing",
+        "daysSupply": 1
+      },
+      {
+        "itemId": "supply_001",
+        "itemName": "Hielo",
+        "avgDaily": 2.14,
+        "trend": "stable",
+        "daysSupply": 3
+      },
+      {
+        "itemId": "supply_002",
+        "itemName": "Vasos Plásticos 16oz",
+        "avgDaily": 1.02,
+        "trend": "stable",
+        "daysSupply": 147
+      },
+      {
+        "itemId": "food_001",
+        "itemName": "Papas Fritas",
+        "avgDaily": 8.32,
+        "trend": "increasing",
+        "daysSupply": 7
+      }
+    ],
+    "summary": "Resumen Operativo:\n- Alertas Críticas: 1\n- Advertencias: 4\n- Items para reabastecer (alta prioridad): 4\n- Patrones de consumo detectados: 7",
+    "insights": [
+      "📉 STOCK CRÍTICO: 4 producto(s) por debajo del mínimo - acción inmediata",
+      "📈 TENDENCIA ALCISTA: 3 producto(s) con consumo en aumento",
+      "💰 INVERSIÓN SUGERIDA: $42,125.00 para reabastecimiento",
+      "🚨 URGENCIA: Modelo Especial, Corona Extra, Refresco Coca Cola, Hielo se agotan en ≤3 días",
+      "⚠️ Salud del inventario: REGULAR (requiere supervisión)"
+    ]
+  },
+  "timestamp": "2024-01-15T14:35:22Z"
+}
+
+// ============================================
+// REQUEST CON LLM
+// ============================================
+
+{
+  "inventory": {...},
+  "sales": {...},
+  "useLLM": true,
+  "llmPrompt": "Identifica oportunidades de ahorro operativo"
+}
+
+// ============================================
+// RESPONSE CON LLM
+// ============================================
+
+{
+  "success": true,
+  "data": {
+    "alerts": [...],
+    "recommendations": [...],
+    "patterns": [...],
+    "summary": "...",
+    "insights": [...]
+  },
+  "llmInsights": {
+    "analysis": "El análisis muestra un patrón claro de demanda creciente en Pacifico (+30%), mientras que Modelo Especial afronta un stock crítico con una merma potencial del 28%. Se recomienda: 1) Investigar merma inmediatamente - causa probable: robo, inventario incorrecto o productos defectuosos; 2) Reabastecimiento urgente de Modelo Especial para capitalizar demanda; 3) Aumentar orden de Pacifico considerando tendencia alcista; 4) Implementar auditoría diaria dado los indicios de merma.",
+    "recommendations": [
+      "Investigación inmediata: auditoría física de Modelo Especial",
+      "Reabastecimiento prioritario: Corona Extra y Modelo Especial (presupuesto: $34,625)",
+      "Capitalizar demanda: aumentar orden de Pacifico a 50+/día",
+      "Control: implementar punto de venta integrado con inventario real-time"
+    ]
+  },
+  "timestamp": "2024-01-15T14:35:22Z"
+}
+
+// ============================================
+// COMANDOS cURL PARA TESTING
+// ============================================
+
+// 1. Health Check
+curl -X GET http://localhost:3000/api/health
+
+// 2. Get Version
+curl -X GET http://localhost:3000/api/version
+
+// 3. Analyze (Simple)
+curl -X POST http://localhost:3000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d @path/to/request.json
+
+// 4. Analyze (Con LLM)
+curl -X POST http://localhost:3000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{
+    "inventory": {...},
+    "sales": {...},
+    "useLLM": true
+  }'
+
+// ============================================
+// VARIABLES DE ENTORNO PARA TESTING
+// ============================================
+
+# En .env
+PORT=3000
+NODE_ENV=development
+OPENAI_API_KEY=sk-xxx  # para LLM
+ANTHROPIC_API_KEY=sk-ant-xxx  # alternativa
+LOG_LEVEL=debug  # más verbose

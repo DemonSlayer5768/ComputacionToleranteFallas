@@ -1,0 +1,28 @@
+2026-04-20 07:28:42 - SERVICIO - INFO - ============================================================
+2026-04-20 07:28:42 - SERVICIO - INFO - 🚀 SERVICIO PRINCIPAL INICIADO
+2026-04-20 07:28:42 - SERVICIO - INFO -    PID: 22392
+2026-04-20 07:28:42 - SERVICIO - INFO -    Hora: 2026-04-20 07:28:42
+2026-04-20 07:28:42 - SERVICIO - INFO - ============================================================
+2026-04-20 07:28:42 - SERVICIO - DEBUG - ✓ Manejadores de señales registrados
+2026-04-20 07:28:42 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #1
+2026-04-20 07:28:44 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #2
+2026-04-20 07:28:46 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #3
+2026-04-20 07:28:48 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #4
+2026-04-20 07:28:50 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #5
+2026-04-20 07:28:52 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #6
+2026-04-20 07:28:54 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #7
+2026-04-20 07:28:54 - SERVICIO - INFO - 📍 Señal SIGINT recibida. Finalizando servicio correctamente...
+2026-04-20 07:28:54 - SERVICIO - INFO - ============================================================
+2026-04-20 07:28:54 - SERVICIO - INFO - 🚀 SERVICIO PRINCIPAL INICIADO
+2026-04-20 07:28:54 - SERVICIO - INFO -    PID: 7812
+2026-04-20 07:28:54 - SERVICIO - INFO -    Hora: 2026-04-20 07:28:54
+2026-04-20 07:28:54 - SERVICIO - INFO - ============================================================
+2026-04-20 07:28:54 - SERVICIO - DEBUG - ✓ Manejadores de señales registrados
+2026-04-20 07:28:54 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #1
+2026-04-20 07:28:56 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #2
+2026-04-20 07:28:58 - SERVICIO - DEBUG - ⏱️  Ejecutando tarea #3
+2026-04-20 07:28:58 - SERVICIO - INFO - 📍 Señal SIGINT recibida. Finalizando servicio correctamente...
+2026-04-20 07:28:59 - SERVICIO - INFO - ============================================================
+2026-04-20 07:28:59 - SERVICIO - INFO - ❌ SERVICIO PRINCIPAL FINALIZADO
+2026-04-20 07:28:59 - SERVICIO - INFO -    Iteraciones completadas: 3
+2026-04-20 07:28:59 - SERVICIO - INFO - ============================================================

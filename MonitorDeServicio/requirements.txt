@@ -1,0 +1,18 @@
+# Monitor de Servicio - Requisitos
+
+# Este proyecto utiliza SOLO módulos estándar de Python
+# No hay dependencias externas necesarias
+
+# Requisitos:
+# - Python 3.7+
+# - Módulos estándar: subprocess, signal, time, logging, os, datetime, argparse, random
+
+# Para ejecutar:
+# python main.py --monitor
+# python main.py --servicio
+# python main.py --estado
+
+# Opcional (para desarrollo):
+# pip install pytest          # Para pruebas
+# pip install black           # Para formateo de código
+# pip install pylint          # Para análisis estático

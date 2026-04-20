@@ -1,0 +1,61 @@
+{
+  "timestamp": "2024-01-15T14:30:00Z",
+  "records": [
+    {
+      "id": "sale_001",
+      "itemId": "beer_001",
+      "itemName": "Corona Extra",
+      "quantity": 12,
+      "price": 150.0,
+      "timestamp": "2024-01-15T12:00:00Z",
+      "category": "bebida"
+    },
+    {
+      "id": "sale_002",
+      "itemId": "beer_002",
+      "itemName": "Modelo Especial",
+      "quantity": 25,
+      "price": 145.0,
+      "timestamp": "2024-01-15T12:15:00Z",
+      "category": "bebida"
+    },
+    {
+      "id": "sale_003",
+      "itemId": "beer_003",
+      "itemName": "Pacifico",
+      "quantity": 8,
+      "price": 140.0,
+      "timestamp": "2024-01-15T13:00:00Z",
+      "category": "bebida"
+    },
+    {
+      "id": "sale_004",
+      "itemId": "bev_001",
+      "itemName": "Refresco Coca Cola",
+      "quantity": 15,
+      "price": 100.0,
+      "timestamp": "2024-01-15T13:30:00Z",
+      "category": "bebida"
+    },
+    {
+      "id": "sale_005",
+      "itemId": "supply_001",
+      "itemName": "Hielo",
+      "quantity": 3,
+      "price": 30.0,
+      "timestamp": "2024-01-15T14:00:00Z",
+      "category": "insumo"
+    },
+    {
+      "id": "sale_006",
+      "itemId": "food_001",
+      "itemName": "Papas Fritas",
+      "quantity": 30,
+      "price": 20.0,
+      "timestamp": "2024-01-15T14:15:00Z",
+      "category": "comida"
+    }
+  ],
+  "totalSales": 593.0,
+  "totalItems": 93
+}

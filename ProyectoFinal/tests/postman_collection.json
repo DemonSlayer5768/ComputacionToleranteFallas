@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "Restaurant AI Assistant - API Testing",
+    "description": "Colección de requests para probar el servidor MCP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "health"]
+        },
+        "description": "Verificar que el servidor está activo"
+      }
+    },
+    {
+      "name": "Get Version",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/version",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "version"]
+        }
+      }
+    },
+    {
+      "name": "Analyze - Basic (Sin LLM)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inventory\": {\n    \"timestamp\": \"2024-01-15T14:30:00Z\",\n    \"items\": [\n      {\n        \"id\": \"beer_001\",\n        \"name\": \"Corona Extra\",\n        \"category\": \"bebida\",\n        \"currentStock\": 45,\n        \"minStock\": 50,\n        \"maxStock\": 200,\n        \"unit\": \"cajas\",\n        \"unitCost\": 120.00,\n        \"lastUpdated\": \"2024-01-15T14:30:00Z\"\n      },\n      {\n        \"id\": \"beer_002\",\n        \"name\": \"Modelo Especial\",\n        \"category\": \"bebida\",\n        \"currentStock\": 25,\n        \"minStock\": 40,\n        \"maxStock\": 180,\n        \"unit\": \"cajas\",\n        \"unitCost\": 115.00,\n        \"lastUpdated\": \"2024-01-15T14:30:00Z\"\n      },\n      {\n        \"id\": \"beer_003\",\n        \"name\": \"Pacifico\",\n        \"category\": \"bebida\",\n        \"currentStock\": 150,\n        \"minStock\": 40,\n        \"maxStock\": 200,\n        \"unit\": \"cajas\",\n        \"unitCost\": 110.00,\n        \"lastUpdated\": \"2024-01-15T14:30:00Z\"\n      },\n      {\n        \"id\": \"bev_001\",\n        \"name\": \"Refresco Coca Cola\",\n        \"category\": \"bebida\",\n        \"currentStock\": 20,\n        \"minStock\": 30,\n        \"maxStock\": 100,\n        \"unit\": \"cajas\",\n        \"unitCost\": 80.00,\n        \"lastUpdated\": \"2024-01-15T14:30:00Z\"\n      }\n    ],\n    \"total_value\": 45320.00\n  },\n  \"sales\": {\n    \"timestamp\": \"2024-01-15T14:30:00Z\",\n    \"records\": [\n      {\n        \"id\": \"sale_001\",\n        \"itemId\": \"beer_001\",\n        \"itemName\": \"Corona Extra\",\n        \"quantity\": 12,\n        \"price\": 150.00,\n        \"timestamp\": \"2024-01-15T12:00:00Z\",\n        \"category\": \"bebida\"\n      },\n      {\n        \"id\": \"sale_002\",\n        \"itemId\": \"beer_002\",\n        \"itemName\": \"Modelo Especial\",\n        \"quantity\": 25,\n        \"price\": 145.00,\n        \"timestamp\": \"2024-01-15T12:15:00Z\",\n        \"category\": \"bebida\"\n      }\n    ],\n    \"totalSales\": 593.00,\n    \"totalItems\": 93\n  },\n  \"useLLM\": false,\n  \"period\": \"daily\"\n}\n"
+        }
+      },
+      "url": {
+        "raw": "http://localhost:3000/api/analyze",
+        "protocol": "http",
+        "host": ["localhost"],
+        "port": "3000",
+        "path": ["api", "analyze"]
+      }
+    },
+    {
+      "name": "Analyze - Con Merma (Detectar anomalía)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inventory\": {\n    \"timestamp\": \"2024-01-15T14:30:00Z\",\n    \"items\": [\n      {\n        \"id\": \"beer_002\",\n        \"name\": \"Modelo Especial\",\n        \"category\": \"bebida\",\n        \"currentStock\": 25,\n        \"minStock\": 40,\n        \"maxStock\": 180,\n        \"unit\": \"cajas\",\n        \"unitCost\": 115.00,\n        \"lastUpdated\": \"2024-01-15T14:30:00Z\"\n      }\n    ],\n    \"total_value\": 2875.00\n  },\n  \"sales\": {\n    \"timestamp\": \"2024-01-15T14:30:00Z\",\n    \"records\": [\n      {\n        \"id\": \"sale_002\",\n        \"itemId\": \"beer_002\",\n        \"itemName\": \"Modelo Especial\",\n        \"quantity\": 150,\n        \"price\": 145.00,\n        \"timestamp\": \"2024-01-15T12:15:00Z\",\n        \"category\": \"bebida\"\n      }\n    ],\n    \"totalSales\": 21750.00,\n    \"totalItems\": 150\n  },\n  \"useLLM\": false\n}\n"
+        }
+      },
+      "url": {
+        "raw": "http://localhost:3000/api/analyze",
+        "protocol": "http",
+        "host": ["localhost"],
+        "port": "3000",
+        "path": ["api", "analyze"]
+      },
+      "description": "Este request detectará MERMA - venta de 150 cajas pero solo 25 en stock actual"
+    },
+    {
+      "name": "Analyze - Con LLM OpenAI",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inventory\": {\n    \"timestamp\": \"2024-01-15T14:30:00Z\",\n    \"items\": [\n      {\n        \"id\": \"beer_001\",\n        \"name\": \"Corona Extra\",\n        \"category\": \"bebida\",\n        \"currentStock\": 45,\n        \"minStock\": 50,\n        \"maxStock\": 200,\n        \"unit\": \"cajas\",\n        \"unitCost\": 120.00,\n        \"lastUpdated\": \"2024-01-15T14:30:00Z\"\n      },\n      {\n        \"id\": \"beer_002\",\n        \"name\": \"Modelo Especial\",\n        \"category\": \"bebida\",\n        \"currentStock\": 25,\n        \"minStock\": 40,\n        \"maxStock\": 180,\n        \"unit\": \"cajas\",\n        \"unitCost\": 115.00,\n        \"lastUpdated\": \"2024-01-15T14:30:00Z\"\n      }\n    ],\n    \"total_value\": 8235.00\n  },\n  \"sales\": {\n    \"timestamp\": \"2024-01-15T14:30:00Z\",\n    \"records\": [\n      {\n        \"id\": \"sale_001\",\n        \"itemId\": \"beer_001\",\n        \"itemName\": \"Corona Extra\",\n        \"quantity\": 12,\n        \"price\": 150.00,\n        \"timestamp\": \"2024-01-15T12:00:00Z\",\n        \"category\": \"bebida\"\n      }\n    ],\n    \"totalSales\": 1800.00,\n    \"totalItems\": 12\n  },\n  \"useLLM\": true,\n  \"llmPrompt\": \"Analiza este inventario e identifica oportunidades de ahorro\"\n}\n"
+        }
+      },
+      "url": {
+        "raw": "http://localhost:3000/api/analyze",
+        "protocol": "http",
+        "host": ["localhost"],
+        "port": "3000",
+        "path": ["api", "analyze"]
+      },
+      "description": "Nota: Requiere OPENAI_API_KEY configurado en .env"
+    },
+    {
+      "name": "Webhook - N8N Simulation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"webhook_id\": \"n8n_workflow_123\",\n  \"workflow_name\": \"Daily Restaurant Analysis\",\n  \"timestamp\": \"2024-01-15T14:30:00Z\",\n  \"status\": \"success\"\n}\n"
+        }
+      },
+      "url": {
+        "raw": "http://localhost:3000/api/webhook",
+        "protocol": "http",
+        "host": ["localhost"],
+        "port": "3000",
+        "path": ["api", "webhook"]
+      }
+    }
+  ]
+}

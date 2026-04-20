@@ -1,0 +1,83 @@
+{
+  "timestamp": "2024-01-15T14:30:00Z",
+  "items": [
+    {
+      "id": "beer_001",
+      "name": "Corona Extra",
+      "category": "bebida",
+      "currentStock": 45,
+      "minStock": 50,
+      "maxStock": 200,
+      "unit": "cajas",
+      "unitCost": 120.0,
+      "lastUpdated": "2024-01-15T14:30:00Z"
+    },
+    {
+      "id": "beer_002",
+      "name": "Modelo Especial",
+      "category": "bebida",
+      "currentStock": 25,
+      "minStock": 40,
+      "maxStock": 180,
+      "unit": "cajas",
+      "unitCost": 115.0,
+      "lastUpdated": "2024-01-15T14:30:00Z"
+    },
+    {
+      "id": "beer_003",
+      "name": "Pacifico",
+      "category": "bebida",
+      "currentStock": 150,
+      "minStock": 40,
+      "maxStock": 200,
+      "unit": "cajas",
+      "unitCost": 110.0,
+      "lastUpdated": "2024-01-15T14:30:00Z"
+    },
+    {
+      "id": "bev_001",
+      "name": "Refresco Coca Cola",
+      "category": "bebida",
+      "currentStock": 20,
+      "minStock": 30,
+      "maxStock": 100,
+      "unit": "cajas",
+      "unitCost": 80.0,
+      "lastUpdated": "2024-01-15T14:30:00Z"
+    },
+    {
+      "id": "supply_001",
+      "name": "Hielo",
+      "category": "insumo",
+      "currentStock": 8,
+      "minStock": 10,
+      "maxStock": 50,
+      "unit": "bolsas",
+      "unitCost": 25.0,
+      "lastUpdated": "2024-01-15T14:30:00Z"
+    },
+    {
+      "id": "supply_002",
+      "name": "Vasos Plásticos 16oz",
+      "category": "insumo",
+      "currentStock": 150,
+      "minStock": 100,
+      "maxStock": 500,
+      "unit": "paquetes",
+      "unitCost": 45.0,
+      "lastUpdated": "2024-01-15T14:30:00Z"
+    },
+    {
+      "id": "food_001",
+      "name": "Papas Fritas",
+      "category": "comida",
+      "currentStock": 60,
+      "minStock": 30,
+      "maxStock": 150,
+      "unit": "bolsas",
+      "unitCost": 15.0,
+      "lastUpdated": "2024-01-15T14:30:00Z"
+    }
+  ],
+  "total_value": 45320.0
+}
