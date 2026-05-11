@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MonitorDeamon - Panel de Control</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <h1>🔍 MonitorDeamon</h1>
+            <p>Panel de Control en Tiempo Real</p>
+          </div>
+          <div class="header-info">
+            <span id="server-time" class="server-time">--:--:--</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Status Section -->
+        <section class="status-section">
+          <div class="status-grid">
+            <!-- Status Card -->
+            <div class="card status-card">
+              <div class="card-header">
+                <h3>Estado del Proceso</h3>
+              </div>
+              <div class="card-body">
+                <div class="status-display">
+                  <div class="status-indicator" id="status-indicator">●</div>
+                  <div class="status-info">
+                    <div class="status-text" id="status-text">Cargando...</div>
+                    <div class="status-pid">
+                      PID: <span id="status-pid">--</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Restart Count Card -->
+            <div class="card metric-card">
+              <div class="card-header">
+                <h3>Reinicios</h3>
+              </div>
+              <div class="card-body">
+                <div class="big-metric">
+                  <div class="metric-value" id="restart-count">0</div>
+                  <div class="metric-label">Veces reiniciado</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Uptime Card -->
+            <div class="card metric-card">
+              <div class="card-header">
+                <h3>Uptime Monitor</h3>
+              </div>
+              <div class="card-body">
+                <div class="big-metric">
+                  <div class="metric-value" id="uptime">00:00:00</div>
+                  <div class="metric-label">Tiempo corriendo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Metrics Section -->
+        <section class="metrics-section">
+          <div class="metrics-grid">
+            <!-- CPU Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3>CPU</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-display">
+                  <div class="metric-value" id="cpu-percent">0%</div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      id="cpu-progress"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Memory Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Memoria (MB)</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-display">
+                  <div class="metric-value" id="memory-mb">0 MB</div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      id="memory-progress"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Threads Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Threads</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-display">
+                  <div class="metric-value" id="threads-count">0</div>
+                  <div class="metric-label">Hilos activos</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Check Interval Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Intervalo de Verificación</h3>
+              </div>
+              <div class="card-body">
+                <div class="metric-display">
+                  <div class="metric-value" id="check-interval">2s</div>
+                  <div class="metric-label">Segundos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Controles</h3>
+            </div>
+            <div class="card-body">
+              <div class="controls-grid">
+                <button
+                  class="btn btn-pause"
+                  id="btn-pause"
+                  onclick="pauseMonitor()"
+                >
+                  ⏸️ Pausar Monitor
+                </button>
+                <button
+                  class="btn btn-resume"
+                  id="btn-resume"
+                  onclick="resumeMonitor()"
+                  style="display: none"
+                >
+                  ▶️ Reanudar Monitor
+                </button>
+                <button class="btn btn-restart" onclick="restartProcess()">
+                  🔄 Reiniciar Proceso
+                </button>
+                <button class="btn btn-secondary" onclick="openIntervalModal()">
+                  ⏱️ Cambiar Intervalo
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interval Modal -->
+        <div id="intervalModal" class="modal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2>Cambiar Intervalo de Verificación</h2>
+              <button class="close" onclick="closeIntervalModal()">
+                &times;
+              </button>
+            </div>
+            <div class="modal-body">
+              <label for="intervalInput">Intervalo (1-60 segundos):</label>
+              <input
+                type="number"
+                id="intervalInput"
+                min="1"
+                max="60"
+                value="2"
+              />
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" onclick="closeIntervalModal()">
+                Cancelar
+              </button>
+              <button class="btn btn-primary" onclick="saveInterval()">
+                Guardar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Historial de Métricas</h3>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="metricsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Logs Section -->
+        <section class="logs-section">
+          <div class="card">
+            <div class="card-header">
+              <h3>🔔 Eventos Recientes</h3>
+              <button class="btn-small" onclick="clearLogs()">Limpiar</button>
+            </div>
+            <div class="card-body">
+              <div class="logs-container" id="logs-container">
+                <div class="log-entry">Sistema iniciado...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>MonitorDeamon © 2026 | Fault-Tolerant System Monitor</p>
+      </footer>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  </body>
+</html>

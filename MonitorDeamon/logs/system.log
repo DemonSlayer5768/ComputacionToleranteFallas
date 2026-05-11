@@ -1,0 +1,59 @@
+2026-05-11 08:53:35 - MonitorDaemon - INFO - Monitor demonio inicializado - Script: main_app.py
+2026-05-11 08:53:35 - MonitorDaemon - INFO - Intervalo de verificación: 2 segundos
+2026-05-11 08:53:35 - MonitorDaemon - INFO - Iniciando aplicación principal: main_app.py
+2026-05-11 08:53:35 - MonitorDaemon - ERROR - Error al iniciar aplicación: [Errno 2] No such file or directory: '/tmp/main_app.pid'
+2026-05-11 08:53:35 - MonitorDaemon - CRITICAL - No se pudo iniciar la aplicación principal
+2026-05-11 08:53:35 - MainApp - INFO - Aplicación principal inicializada
+2026-05-11 08:53:35 - MainApp - INFO - Aplicación principal iniciada - PID: 25240
+2026-05-11 08:54:09 - MonitorDaemon - INFO - Monitor demonio inicializado - Script: main_app.py
+2026-05-11 08:54:09 - MonitorDaemon - INFO - Intervalo de verificación: 1 segundos
+2026-05-11 08:54:09 - MonitorDaemon - INFO - Iniciando aplicación principal: main_app.py
+2026-05-11 08:54:09 - MonitorDaemon - ERROR - Error al iniciar aplicación: [Errno 2] No such file or directory: '/tmp/main_app.pid'
+2026-05-11 08:54:09 - MonitorDaemon - CRITICAL - No se pudo iniciar la aplicación principal
+2026-05-11 08:54:09 - MainApp - INFO - Aplicación principal inicializada
+2026-05-11 08:54:09 - MainApp - INFO - Aplicación principal iniciada - PID: 17012
+2026-05-11 09:01:50 - MonitorDaemon - INFO - Monitor demonio inicializado - Script: main_app.py
+2026-05-11 09:01:50 - MonitorDaemon - INFO - Intervalo de verificación: 2 segundos
+2026-05-11 09:02:21 - WebDashboard - INFO - DashboardLauncher inicializado
+2026-05-11 09:02:21 - WebDashboard - INFO -   Script: main_app.py
+2026-05-11 09:02:21 - WebDashboard - INFO -   Check Interval: 2s
+2026-05-11 09:02:21 - WebDashboard - INFO -   Web Server: 0.0.0.0:5000
+2026-05-11 09:02:21 - MonitorDaemon - INFO - Monitor demonio inicializado - Script: main_app.py
+2026-05-11 09:02:21 - MonitorDaemon - INFO - Intervalo de verificación: 2 segundos
+2026-05-11 09:02:21 - WebDashboard - INFO - Iniciando servidor web en 0.0.0.0:5000
+2026-05-11 09:02:21 - WebDashboard - INFO - Monitor y servidor web iniciados
+2026-05-11 09:02:21 - MonitorDaemon - INFO - Iniciando aplicación principal: main_app.py
+2026-05-11 09:02:21 - MonitorDaemon - ERROR - Error al iniciar aplicación: [Errno 2] No such file or directory: '/tmp/main_app.pid'
+2026-05-11 09:02:21 - MonitorDaemon - CRITICAL - No se pudo iniciar la aplicación principal
+2026-05-11 09:02:21 - MainApp - INFO - Aplicación principal inicializada
+2026-05-11 09:02:21 - MainApp - INFO - Aplicación principal iniciada - PID: 15084
+2026-05-11 09:03:23 - MonitorDaemon - INFO - Iniciando aplicación principal: main_app.py
+2026-05-11 09:03:23 - MonitorDaemon - ERROR - Error al iniciar aplicación: [Errno 2] No such file or directory: '/tmp/main_app.pid'
+2026-05-11 09:03:23 - WebServer - INFO - Proceso reiniciado manualmente vía web
+2026-05-11 09:03:23 - MainApp - INFO - Aplicación principal inicializada
+2026-05-11 09:03:23 - MainApp - INFO - Aplicación principal iniciada - PID: 11600
+2026-05-11 09:03:34 - MonitorDaemon - INFO - Iniciando aplicación principal: main_app.py
+2026-05-11 09:03:34 - MonitorDaemon - ERROR - Error al iniciar aplicación: [Errno 2] No such file or directory: '/tmp/main_app.pid'
+2026-05-11 09:03:34 - WebServer - INFO - Proceso reiniciado manualmente vía web
+2026-05-11 09:03:34 - MainApp - INFO - Aplicación principal inicializada
+2026-05-11 09:03:34 - MainApp - INFO - Aplicación principal iniciada - PID: 23848
+2026-05-11 09:03:36 - WebServer - INFO - Monitor pausado vía web
+2026-05-11 09:03:38 - WebServer - INFO - Monitor reanudado vía web
+2026-05-11 09:03:43 - WebServer - INFO - Intervalo de verificación cambiado a 2s vía web
+2026-05-11 09:03:47 - WebServer - INFO - Intervalo de verificación cambiado a 1s vía web
+2026-05-11 09:03:53 - WebServer - INFO - Intervalo de verificación cambiado a 3s vía web
+2026-05-11 09:04:02 - MonitorDaemon - INFO - Iniciando aplicación principal: main_app.py
+2026-05-11 09:04:02 - MonitorDaemon - ERROR - Error al iniciar aplicación: [Errno 2] No such file or directory: '/tmp/main_app.pid'
+2026-05-11 09:04:02 - WebServer - INFO - Proceso reiniciado manualmente vía web
+2026-05-11 09:04:02 - MainApp - INFO - Aplicación principal inicializada
+2026-05-11 09:04:02 - MainApp - INFO - Aplicación principal iniciada - PID: 16464
+2026-05-11 09:04:14 - MonitorDaemon - INFO - Iniciando aplicación principal: main_app.py
+2026-05-11 09:04:14 - MonitorDaemon - ERROR - Error al iniciar aplicación: [Errno 2] No such file or directory: '/tmp/main_app.pid'
+2026-05-11 09:04:14 - WebServer - INFO - Proceso reiniciado manualmente vía web
+2026-05-11 09:04:14 - MainApp - INFO - Aplicación principal inicializada
+2026-05-11 09:04:14 - MainApp - INFO - Aplicación principal iniciada - PID: 6372
+2026-05-11 09:04:27 - MonitorDaemon - INFO - Iniciando aplicación principal: main_app.py
+2026-05-11 09:04:27 - MonitorDaemon - ERROR - Error al iniciar aplicación: [Errno 2] No such file or directory: '/tmp/main_app.pid'
+2026-05-11 09:04:27 - WebServer - INFO - Proceso reiniciado manualmente vía web
+2026-05-11 09:04:27 - MainApp - INFO - Aplicación principal inicializada
+2026-05-11 09:04:27 - MainApp - INFO - Aplicación principal iniciada - PID: 8264
