@@ -1,0 +1,34 @@
+name: Deploy Microservices
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Build images
+        run: |
+          docker build -t service-a-usuarios:latest ./service-a-usuarios
+          docker build -t service-b-pedidos:latest ./service-b-pedidos
+          docker build -t service-c-pagos:latest ./service-c-pagos
+
+      - name: Run tests
+        run: |
+          docker run --rm service-a-usuarios:latest pytest
+          docker run --rm service-b-pedidos:latest pytest
+          docker run --rm service-c-pagos:latest npm test
+
+      - name: Deploy to Kubernetes
+        if: github.ref == 'refs/heads/main'
+        run: |
+          kubectl apply -f k8s/
+          kubectl rollout status deployment/service-a -n microservices
+          kubectl rollout status deployment/service-b -n microservices
+          kubectl rollout status deployment/service-c -n microservices

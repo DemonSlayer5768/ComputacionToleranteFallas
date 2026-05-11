@@ -1,0 +1,18 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: network-delay
+  namespace: microservices
+spec:
+  action: delay
+  mode: percentage
+  value: 50
+  delay:
+    latency: "500ms"
+    jitter: "100ms"
+  duration: 3m
+  selector:
+    namespaces:
+      - microservices
+    labelSelectors:
+      app: service-c

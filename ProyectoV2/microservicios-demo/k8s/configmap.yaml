@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: microservices
+data:
+  environment: production
+  log_level: info
+  service-a-url: "http://service-a:5000"
+  service-b-url: "http://service-b:8000"
+  service-c-url: "http://service-c:3000"

@@ -1,0 +1,80 @@
+pipeline {
+    agent any
+    
+    options {
+        timestamps()
+        timeout(time: 30, unit: 'MINUTES')
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-org/microservices-demo.git'
+            }
+        }
+        
+        stage('Build') {
+            parallel {
+                stage('Build Service A') {
+                    steps {
+                        dir('service-a-usuarios') {
+                            sh 'docker build -t service-a-usuarios:${BUILD_ID} .'
+                        }
+                    }
+                }
+                stage('Build Service B') {
+                    steps {
+                        dir('service-b-pedidos') {
+                            sh 'docker build -t service-b-pedidos:${BUILD_ID} .'
+                        }
+                    }
+                }
+                stage('Build Service C') {
+                    steps {
+                        dir('service-c-pagos') {
+                            sh 'docker build -t service-c-pagos:${BUILD_ID} .'
+                        }
+                    }
+                }
+            }
+        }
+        
+        stage('Test') {
+            parallel {
+                stage('Test Service A') {
+                    steps {
+                        sh 'docker run --rm service-a-usuarios:${BUILD_ID} pytest'
+                    }
+                }
+                stage('Test Service B') {
+                    steps {
+                        sh 'docker run --rm service-b-pedidos:${BUILD_ID} pytest'
+                    }
+                }
+                stage('Test Service C') {
+                    steps {
+                        sh 'docker run --rm service-c-pagos:${BUILD_ID} npm test'
+                    }
+                }
+            }
+        }
+        
+        stage('Deploy') {
+            when {
+                branch 'main'
+            }
+            steps {
+                sh 'kubectl apply -f k8s/'
+                sh 'kubectl rollout status deployment/service-a -n microservices'
+                sh 'kubectl rollout status deployment/service-b -n microservices'
+                sh 'kubectl rollout status deployment/service-c -n microservices'
+            }
+        }
+    }
+    
+    post {
+        always {
+            junit '**/test-results/**/*.xml'
+        }
+    }
+}

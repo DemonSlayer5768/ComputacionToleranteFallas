@@ -1,0 +1,98 @@
+version: "3.8"
+
+services:
+  # Service A - Usuarios
+  service-a:
+    build:
+      context: ./service-a-usuarios
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db-a:5432/usuarios
+    depends_on:
+      - db-a
+    networks:
+      - microservices
+
+  db-a:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=usuarios
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - db-a-data:/var/lib/postgresql/data
+    networks:
+      - microservices
+
+  # Service B - Pedidos
+  service-b:
+    build:
+      context: ./service-b-pedidos
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URL=mongodb://db-b:27017
+    depends_on:
+      - db-b
+    networks:
+      - microservices
+
+  db-b:
+    image: mongo:5
+    volumes:
+      - db-b-data:/data/db
+    networks:
+      - microservices
+
+  # Service C - Pagos
+  service-c:
+    build:
+      context: ./service-c-pagos
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - REDIS_URL=redis://db-c:6379
+    depends_on:
+      - db-c
+    networks:
+      - microservices
+
+  db-c:
+    image: redis:7
+    networks:
+      - microservices
+
+  # Monitoring
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - microservices
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./monitoring/grafana-dashboard.json:/etc/grafana/provisioning/dashboards/dashboard.json
+    depends_on:
+      - prometheus
+    networks:
+      - microservices
+
+volumes:
+  db-a-data:
+  db-b-data:
+
+networks:
+  microservices:
+    driver: bridge
